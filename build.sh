@@ -13,6 +13,16 @@ strings="zh-Hans.lproj/Localizable.strings"
 cp "$project_directory/Resources/$strings" "$app/Contents/Resources/$strings"
 plutil -lint "$app/Contents/Resources/$strings"
 
+icon_source="$project_directory/Resources/WheelOnly.png"
+iconset="$build_directory/WheelOnly.iconset"
+mkdir "$iconset"
+for size in 16 32 128 256 512; do
+    retina_size=$((size * 2))
+    sips -z "$size" "$size" "$icon_source" --out "$iconset/icon_${size}x${size}.png" >/dev/null
+    sips -z "$retina_size" "$retina_size" "$icon_source" --out "$iconset/icon_${size}x${size}@2x.png" >/dev/null
+done
+iconutil -c icns -o "$app/Contents/Resources/WheelOnly.icns" "$iconset"
+
 sdk="$(xcrun --sdk macosx --show-sdk-path)"
 for architecture in arm64 x86_64; do
     xcrun swiftc -Osize -warnings-as-errors \

@@ -1,5 +1,7 @@
 # WheelOnly
 
+<img src="Resources/WheelOnly.png" alt="WheelOnly 应用图标" width="96">
+
 让 Mac 上的鼠标滚轮用 Windows 式方向上下滚动，同时保留触控板的自然滚动。WheelOnly 是一个轻量的原生菜单栏应用，支持 **macOS 13 及以上**，兼容 Apple 芯片和 Intel Mac。
 
 [下载 WheelOnly.dmg](https://github.com/Dominic-Feiyang-Li/WheelOnly/releases/latest/download/WheelOnly.dmg) · [所有版本](https://github.com/Dominic-Feiyang-Li/WheelOnly/releases) · [English](#english)
